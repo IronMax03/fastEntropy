@@ -1,0 +1,26 @@
+name: Tests
+
+on: push
+
+jobs:
+  cargo-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      # pyo3 links against libpython, so a Python install is needed for cargo test too
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: cargo test
+
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      # uv builds the Rust extension via maturin, then runs the suite
+      - run: uv run pytest

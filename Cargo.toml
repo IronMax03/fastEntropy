@@ -1,0 +1,19 @@
+[lib]
+name = "fastentropy"              # the name you'll use in `import fastentropy`
+crate-type = ["cdylib", "rlib"]   # cdylib for Python; rlib keeps it usable from Rust
+
+[package]
+name = "fastEntropy"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+numpy = "0.30.0"
+  pyo3 = "0.30.1"
+
+[features]
+extension-module = ["pyo3/extension-module"]
+
+[[test]]
+name = "chebyshev_distance_tests"
+path = "test/core/chebyshev_distance_tests.rs"
