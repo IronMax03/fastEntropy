@@ -1,0 +1,58 @@
+# Shared test cases for chebyshev_distance (Rust) and chebyshev (Python).
+# Expected results must come out exact in f16, f32 and f64 so every type can compare with ==.
+
+cases:
+  - name: max_abs_difference
+    x1: [1.0, 5.0, 2.0]
+    x2: [4.0, 3.0, 2.5]
+    expected: 3.0
+
+  - name: identical_vectors_are_zero
+    x1: [0.3, 0.4, 0.13]
+    x2: [0.3, 0.4, 0.13]
+    expected: 0.0
+
+  - name: negative_values
+    x1: [-1.0, -2.0]
+    x2: [2.0, -6.0]
+    expected: 4.0
+
+  - name: whole_numbers
+    x1: [1, 5, 2]
+    x2: [4, 3, 2]
+    expected: 3.0
+
+  - name: empty_vectors_are_zero
+    x1: []
+    x2: []
+    expected: 0.0
+
+  - name: mismatched_lengths
+    x1: [1.0, 2.0]
+    x2: [1.0]
+    error: "must have the same length"
+
+  - name: single_element
+    x1: [7.5]
+    x2: [2.0]
+    expected: 5.5
+
+  - name: max_at_last_position
+    x1: [0.0, 0.0, 0.0, 1.0]
+    x2: [0.0, 0.0, 0.0, -8.0]
+    expected: 9.0
+
+  - name: large_values
+    x1: [1000.0, -1000.0]
+    x2: [-1000.0, 1000.0]
+    expected: 2000.0
+
+  - name: fractional_mixed_signs
+    x1: [0.5, -0.25]
+    x2: [-0.5, 0.75]
+    expected: 1.0
+
+  - name: mismatched_lengths_shorter_first
+    x1: [1.0]
+    x2: [1.0, 2.0]
+    error: "must have the same length"
