@@ -1,5 +1,5 @@
 pub mod core;
-use crate::core::apen::chebyshev_distance;
+use crate::core::utils::chebyshev_distance;
 use numpy::{AllowTypeChange, PyArrayLike1};
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;

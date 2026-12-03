@@ -8,6 +8,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+half = { version = "2.7.1", features = ["num-traits"] }
+num-traits = "0.2.19"
 numpy = "0.30.0"
   pyo3 = "0.30.1"
 
