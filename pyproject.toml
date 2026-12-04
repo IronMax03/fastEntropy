@@ -21,6 +21,7 @@ dev = [
     "entropyhub>=2.0",
     "matplotlib>=3.9.4",
     "maturin>=1.16.0",
+    "mne>=1.8.0",
     "neurokit2>=0.2.12",
     "pyperf>=2.10.0",
     "pytest>=8.4.2",

@@ -1,3 +1,7 @@
+# local benchmark folder
+test/performance/results/*.json
+test/performance/results/*.png
+
 # MacOs
 .DS_Store
 
