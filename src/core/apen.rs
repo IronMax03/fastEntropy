@@ -1,12 +1,12 @@
 use crate::core::{
-    apen::Algorithm::{Naive, Pincus},
+    apen::Algorithm::{Exact, Pincus},
     utils::{SP, chebyshev_distance},
 };
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Algorithm {
-    Naive,
-    Pincus, // ...
+    Pincus,
+    Exact, // the fastest exact method implemented (may change from with versions)
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -54,8 +54,7 @@ pub fn apen_algo<T: SP>(x: &[T], m: usize, r: T, algorithm: Algorithm) -> Result
     }
 
     match algorithm {
-        Naive => Ok(naive(x, m, r)),
+        Exact => Ok(naive(x, m, r)),
         Pincus => Ok(naive(x, m, r)),
-        _ => Err(ApEnError::InvalidM),
     }
 }

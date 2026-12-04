@@ -1,0 +1,68 @@
+# Shared test cases for apen_algo (Rust) and apen (Python).
+# No expected values: Python compares against NeuroKit2 and EntropyHub.
+# x values are exact in f16, f32 and f64 so every type counts the same matches.
+
+cases:
+  - name: constant_series
+    x: [3, 3, 3, 3, 3, 3, 3, 3]
+    m: 2
+    r: 0.5
+
+  - name: r_covers_range
+    x: [1, 5, 2, 8, 3]
+    m: 1
+    r: 10.0
+
+  - name: r_zero
+    x: [1, 2, 1, 3, 1, 2, 1, 3]
+    m: 1
+    r: 0.0
+
+  - name: alternating
+    x: [1, 2, 1, 2, 1, 2, 1, 2, 1, 2]
+    m: 2
+    r: 0.5
+
+  - name: irregular
+    x: [1, 2, 1, 2, 1, 2, 1, 2, 3, 1, 2, 1]
+    m: 2
+    r: 0.5
+
+  - name: m_one
+    x: [1, 3, 2, 4, 1, 3, 2, 5]
+    m: 1
+    r: 1.0
+
+  - name: m_three
+    x: [1, 2, 3, 1, 2, 4, 1, 2, 3, 1, 2, 4, 1, 3]
+    m: 3
+    r: 0.5
+
+  - name: fractional_values
+    x: [0.5, 1.25, 0.75, 1.5, 0.25, 1.0, 0.5, 1.25]
+    m: 2
+    r: 0.25
+
+  - name: m_zero
+    x: [1.0, 2.0, 3.0]
+    m: 0
+    r: 0.5
+    error: "InvalidM"
+
+  - name: length_equals_m
+    x: [1.0, 2.0]
+    m: 2
+    r: 0.5
+    error: "SeriesTooShort"
+
+  - name: length_below_m
+    x: [1.0]
+    m: 2
+    r: 0.5
+    error: "SeriesTooShort"
+
+  - name: negative_r
+    x: [1.0, 2.0, 3.0]
+    m: 1
+    r: -0.5
+    error: "InvalidR"

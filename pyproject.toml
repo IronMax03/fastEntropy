@@ -8,6 +8,7 @@ version = "0.1.0"
 requires-python = ">=3.9"
 dependencies = [
     "numpy>=2.0.2",
+    "pyperf>=2.10.0",
 ]
 
 [tool.uv]
@@ -16,7 +17,12 @@ cache-keys = [{ file = "pyproject.toml" }, { file = "Cargo.toml" }, { file = "**
 
 [dependency-groups]
 dev = [
+    "antropy>=0.1.9",
+    "entropyhub>=2.0",
+    "matplotlib>=3.9.4",
     "maturin>=1.16.0",
+    "neurokit2>=0.2.12",
+    "pyperf>=2.10.0",
     "pytest>=8.4.2",
     "pyyaml>=6.0.3",
     "scikit-learn>=1.6.1",
