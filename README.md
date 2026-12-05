@@ -1,22 +1,14 @@
 # fastEntropy
 
-## Setup
-
-Requirements: [Rust](https://rustup.rs) and [uv](https://docs.astral.sh/uv/).
-
-```sh
-uv sync                  # creates .venv, installs dev deps, builds the Rust extension
-uv run python main.py    # check it works
+## Library instalation
+The eazyest way to install `fastEntropy` is to execute the following command:
+```
+pip install fastEntropy
 ```
 
-`uv run` rebuilds the Rust extension automatically when `.rs` files, `Cargo.toml` or `pyproject.toml` change.
-
-## Tests
-
-```sh
-cargo test       # Rust
-uv run pytest    # Python
+For some specific hardware, full performance might need local compilation.
+In order to do this [rust](https://rust-lang.org/tools/install/) must be installed. 
+Once done you can install `fastEntropy` using:
 ```
-
-## Profiler
-samply
+pip install --no-binary fastEntropy
+```
